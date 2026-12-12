@@ -1,7 +1,7 @@
 export const siteConfig = {
   brand: 'EcoBase',
   whatsappNumber: '5511999990000', // Número fictício provisório — substitua antes da publicação.
-  instagramUrl: 'https://instagram.com/ecobase.studio',
+  instagramUrl: 'https://www.instagram.com/_ecobase_/',
   email: 'contato@ecobase.studio',
   hero: { title: 'Grandes negócios merecem grandes sites. Sem grandes custos', subtitle: 'Desenvolvemos sites profissionais que valorizam sua marca, conectam você aos seus clientes e oferecem excelente custo-benefício.', slogan: 'Escolha seu site pronto e, se precisar, conte com o suporte da EcoBase para realizar ajustes e melhorias no projeto adquirido.' },
   nav: [{ label: 'Soluções', href: '#servicos' }, { label: 'Planos', href: '#planos' }, { label: 'Como funciona', href: '#processo' }],
@@ -12,15 +12,15 @@ export const siteConfig = {
     { title: 'Centro de mídia', description: 'Conteúdos, notícias, vídeos e materiais reunidos em um espaço fácil de navegar.', icon: 'PlaySquare' },
   ],
   plans: [
-    { name: 'Básico', info: 'Prazo de entrega menor por ter uma página e não incluir a publicação.', price: 'sob consulta', description: 'Uma página estratégica para começar sua presença online.', features: ['Página única estratégica', 'Cliente fornece a logo', 'Criação do site sem publicação'] },
-    { name: 'Essencial', info: 'Prazo de entrega maior por incluir criação de logo, até duas páginas e publicação do site.', price: 'sob consulta', description: 'Mais estrutura, identidade visual e site publicado.', features: ['Até duas páginas', 'Criação de logo', 'Criação e publicação do site', 'Domínio e hospedagem anuais por conta do cliente'] },
-    { name: 'Catálogo', info: 'Prazo de entrega maior por envolver organização de conteúdo, galeria de imagens e publicação.', price: 'sob consulta', description: 'Uma vitrine digital organizada para apresentar produtos ou serviços.', features: ['Até 5 páginas', 'Organização de produtos ou serviços', 'Galeria de imagens', 'Botões de contato ou orçamento', 'Criação de logo', 'Publicação do site', 'Domínio e hospedagem anuais por conta do cliente'] },
-    { name: 'Presença', info: 'Prazo de entrega intermediário, conforme a personalização visual e a configuração do contato.', price: 'sob consulta', description: 'Presença digital personalizada para negócios que precisam ser encontrados e contatados.', features: ['Até 3 páginas', 'Criação de logo', 'Personalização visual', 'Formulário ou botão de WhatsApp', 'Publicação do site', 'Domínio e hospedagem por conta do cliente'], featured: true },
-    { name: 'Personalizado', info: 'Escolha somente os recursos que fazem sentido para o seu projeto.', price: 'sob consulta', description: 'Monte sua solução com liberdade, sem um pacote pré-definido.', features: ['Até 3 páginas', 'Até 5 páginas', 'Criação de logo', 'Personalização visual', 'Organização de produtos ou serviços', 'Galeria de imagens', 'Botões de contato ou orçamento', 'Formulário ou botão de WhatsApp', 'Publicação do site', 'Suporte mensal opcional'] },
+    { name: 'Básico', info: 'Prazo de entrega menor por ter uma página e não incluir a publicação.', price: 'R$ 500', description: 'Uma página estratégica para começar sua presença online.', features: ['Página única estratégica', 'Cliente fornece a logo', 'Criação do site sem publicação'], featured: false },
+    { name: 'Essencial', info: 'Prazo de entrega maior por incluir criação de logo, até duas páginas e publicação do site.', price: 'R$ 800', description: 'Mais estrutura, identidade visual e site publicado.', features: ['Até duas páginas', 'Criação de logo', 'Criação e publicação do site', 'Domínio e hospedagem anuais por conta do cliente'], featured: false },
+    { name: 'Catálogo', info: 'Prazo de entrega maior por envolver organização de conteúdo, galeria de imagens e publicação.', price: 'R$ 1.500', description: 'Uma vitrine digital organizada para apresentar produtos ou serviços.', features: ['Até 5 páginas', 'Organização de produtos ou serviços', 'Galeria de imagens', 'Botões de contato ou orçamento', 'Criação de logo', 'Publicação do site', 'Domínio e hospedagem anuais por conta do cliente'], featured: false },
+    { name: 'Presença', info: 'Prazo de entrega intermediário, conforme a personalização visual e a configuração do contato.', price: 'R$ 1.000', description: 'Presença digital personalizada para negócios que precisam ser encontrados e contatados.', features: ['Até 3 páginas', 'Criação de logo', 'Personalização visual', 'Formulário ou botão de WhatsApp', 'Publicação do site', 'Domínio e hospedagem por conta do cliente'], featured: true },
+    { name: 'Personalizado', info: 'Escolha somente os recursos que fazem sentido para o seu projeto.', price: 'A partir de R$ 1.200', description: 'Monte sua solução com liberdade, sem um pacote pré-definido.', features: ['Até 3 páginas', 'Até 5 páginas', 'Criação de logo', 'Personalização visual', 'Organização de produtos ou serviços', 'Galeria de imagens', 'Botões de contato ou orçamento', 'Formulário ou botão de WhatsApp', 'Publicação do site', 'Suporte mensal opcional'], featured: false },
   ],
   commercialNotes: {
-    support: 'Pequenas alterações, atualizações de conteúdo, suporte e orientações, além de ajustes pontuais no site adquirido na EcoBase.',
-    extras: 'Novas páginas, funcionalidades ou mudanças maiores devem ser apresentadas e cobradas separadamente.',
+    support: 'Pequenas alterações, atualizações de conteúdo, suporte e orientações, além de ajustes pontuais no site adquirido na EcoBase. Opcional: R$ 60/mês, com até uma hora de pequenos ajustes.',
+    extras: 'Novas páginas, funcionalidades ou mudanças maiores devem ser apresentadas e cobradas separadamente. Referência: R$ 100 por hora, mediante orçamento e aprovação prévia.',
   },
 } as const;
 

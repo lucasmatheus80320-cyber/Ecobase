@@ -31,6 +31,8 @@ jobs:
           cache: pnpm
       - name: Instalar dependências
         run: pnpm install --frozen-lockfile
+      - name: Adicionar tipos do React
+        run: pnpm add -D @types/react @types/react-dom
       - name: Criar versão de produção
         run: pnpm run build
       - name: Preparar Pages

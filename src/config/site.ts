@@ -22,9 +22,10 @@ export const siteConfig = {
   ],
   commercialNotes: {
     payment: 'Pagamento por Pix ou por cartão de crédito via link de pagamento.',
-    support: 'Pagamento por Pix ou por cartão de crédito via link de pagamento. Pequenas alterações, atualizações de conteúdo, suporte e orientações, além de ajustes pontuais no site adquirido na EcoBase. Opcional: R$ 60/mês, com até uma hora de pequenos ajustes.',
+    support: 'Pequenas alterações, atualizações de conteúdo, suporte e orientações, além de ajustes pontuais no site adquirido na EcoBase. Opcional: R$ 60/mês, com até uma hora de pequenos ajustes.',
     extras: 'Novas páginas, funcionalidades ou mudanças maiores devem ser apresentadas e cobradas separadamente. Referência: R$ 100 por hora, mediante orçamento e aprovação prévia.',
   },
 } as const;
 
 export const iconMap = { BriefcaseBusiness: 'BriefcaseBusiness', Info: 'Info', LayoutGrid: 'LayoutGrid', PlaySquare: 'PlaySquare' } as const;
+

@@ -21,7 +21,8 @@ export const siteConfig = {
     { name: 'Personalizado', info: 'Escolha somente os recursos que fazem sentido para o seu projeto.', price: 'A partir de R$ 1.200', description: 'Monte sua solução com liberdade, sem um pacote pré-definido.', features: ['Até 3 páginas', 'Até 5 páginas', 'Criação de logo', 'Personalização visual', 'Organização de produtos ou serviços', 'Galeria de imagens', 'Botões de contato ou orçamento', 'Formulário ou botão de WhatsApp', 'Publicação do site', 'Suporte mensal opcional'], featured: false },
   ],
   commercialNotes: {
-    support: 'Pequenas alterações, atualizações de conteúdo, suporte e orientações, além de ajustes pontuais no site adquirido na EcoBase. Opcional: R$ 60/mês, com até uma hora de pequenos ajustes.',
+    payment: 'Pagamento por Pix ou por cartão de crédito via link de pagamento.',
+    support: 'Pagamento por Pix ou por cartão de crédito via link de pagamento. Pequenas alterações, atualizações de conteúdo, suporte e orientações, além de ajustes pontuais no site adquirido na EcoBase. Opcional: R$ 60/mês, com até uma hora de pequenos ajustes.',
     extras: 'Novas páginas, funcionalidades ou mudanças maiores devem ser apresentadas e cobradas separadamente. Referência: R$ 100 por hora, mediante orçamento e aprovação prévia.',
   },
 } as const;

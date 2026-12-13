@@ -3,7 +3,7 @@ export const siteConfig = {
   whatsappNumber: '5511999990000', // Número fictício provisório — substitua antes da publicação.
   instagramUrl: 'https://www.instagram.com/_ecobase_/',
   email: 'ecobase.studio@gmail.com',
-  hero: { title: 'Grandes negócios merecem grandes sites. Sem grandes custos', subtitle: 'Desenvolvemos sites profissionais que valorizam sua marca, conectam você aos seus clientes e oferecem excelente custo-benefício.', slogan: 'Escolha seu site pronto e, se precisar, conte com o suporte da EcoBase para realizar ajustes e melhorias no projeto adquirido.' },
+  hero: { title: 'Seu negócio merece um grande site. Sem grandes custos', subtitle: 'Desenvolvemos sites profissionais que valorizam sua marca, conectam você aos seus clientes e oferecem excelente custo-benefício.', slogan: 'Escolha seu site pronto e, se precisar, conte com o suporte da EcoBase para realizar ajustes e melhorias no projeto adquirido.' },
   nav: [{ label: 'Soluções', href: '#servicos' }, { label: 'Planos', href: '#planos' }, { label: 'Como funciona', href: '#processo' }],
   services: [
     { title: 'Sites institucionais', description: 'Presença digital completa para apresentar sua empresa, autoridade e diferenciais.', icon: 'Building2' },

@@ -57,6 +57,13 @@
 .browser{background:#111A3A;border-color:#4F46E5}.browser-content{background:#111A3A}.browser-bar small{color:#A8B3C7}.browser-bar span{background:#67E8F9}.mini-nav{color:#F8FAFC}.mini-nav i{background:#A8B3C733}.mini-hero small,.phone-content small{color:#67E8F9}.mini-cards i{background:#312E81}.mini-cards i:nth-child(2){background:#4F46E5}.mini-cards i:nth-child(3){background:#164E63}.phone{background:#090B1A;border-color:#4F46E5}.phone-speaker{background:#4F46E5}.phone-content{background:linear-gradient(150deg,#111A3A,#090B1A);color:#F8FAFC}.phone-orb{color:#67E8F9}.phone-button{background:#A8B3C7}.float-tag{background:#F8FAFC;color:#111A3A}.float-tag span{color:#06B6D4}
 .mini-orb,.phone-orb{color:#111A3A}
 .mini-orb,.phone-orb{visibility:hidden}
+.mini-orb,.phone-orb{font-size:0!important}
+.kicker,.eyebrow,.contact-note,.mini-hero small,.phone-content small{color:#4F46E5}
+.kicker span,.browser-bar span,.float-tag span{background:#4F46E5;box-shadow:0 0 0 5px #4F46E51c}
+.avatars span{background:#4F46E5}.avatars span:nth-child(2){background:#111A3A}.avatars span:nth-child(3){background:#4F46E5}
+.pix-mark{color:#4F46E5;border-color:#4F46E566}.plan-payment-methods svg{color:#4F46E5}
+.floating-eb{border-color:transparent;color:#F8FAFC}
+.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{border-color:#4F46E5;box-shadow:0 0 0 2px #4F46E51c}
 
 /* Tuly / Tech Indigo brand layer */
 :root{--tuly-midnight:#090B1A;--tuly-blue:#111A3A;--tuly-indigo:#4F46E5;--tuly-cyan:#06B6D4;--tuly-aqua:#67E8F9;--tuly-white:#F8FAFC;--tuly-muted:#A8B3C7}

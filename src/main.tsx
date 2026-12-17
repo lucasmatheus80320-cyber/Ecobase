@@ -19,6 +19,21 @@ const normalizeTulyBrand = () => {
   replace(document.body);
 };
 
+const removeCyanFromStyles = () => {
+  document.querySelectorAll<HTMLStyleElement>('style').forEach(style => {
+    style.textContent = style.textContent?.replace(/#06B6D4([0-9A-F]{0,2})/gi, '#4F46E5$1').replace(/#67E8F9([0-9A-F]{0,2})/gi, '#4F46E5$1') ?? '';
+  });
+  Array.from(document.styleSheets).forEach(sheet => {
+    try {
+      Array.from(sheet.cssRules).forEach(rule => {
+        if (rule instanceof CSSStyleRule) rule.style.cssText = rule.style.cssText.replace(/#06B6D4([0-9A-F]{0,2})/gi, '#4F46E5$1').replace(/#67E8F9([0-9A-F]{0,2})/gi, '#4F46E5$1');
+      });
+    } catch { /* folha externa não editável */ }
+  });
+};
+
+removeCyanFromStyles();
+
 new MutationObserver(normalizeTulyBrand).observe(document.documentElement, { childList: true, subtree: true });
 
 const Icon = ({ name, size = 22 }: { name: string; size?: number }) => { const icons: Record<string, React.ElementType> = { BriefcaseBusiness, Info, LayoutGrid, PlaySquare, Building2, MousePointerClick }; const C = icons[name] ?? Sparkles; return <C size={size} strokeWidth={1.8} />; };

@@ -1,9 +1,9 @@
 export const siteConfig = {
-  brand: 'EcoBase',
+  brand: 'Tuly',
   whatsappNumber: '5511999990000', // Número fictício provisório — substitua antes da publicação.
   instagramUrl: 'https://www.instagram.com/_ecobase_/',
   email: 'ecobase.studio@gmail.com',
-  hero: { title: 'Seu negócio merece um grande site. Sem grandes custos', subtitle: 'Desenvolvemos sites profissionais que valorizam sua marca, conectam você aos seus clientes e oferecem excelente custo-benefício.', slogan: 'Escolha seu site pronto e, se precisar, conte com o suporte da EcoBase para realizar ajustes e melhorias no projeto adquirido.' },
+  hero: { title: 'Seu negócio merece um grande site. Sem grandes custos', subtitle: 'Desenvolvemos sites profissionais que valorizam sua marca, conectam você aos seus clientes e oferecem excelente custo-benefício.', slogan: 'Escolha seu site pronto e, se precisar, conte com o suporte da Tuly para realizar ajustes e melhorias no projeto adquirido.' },
   nav: [{ label: 'Soluções', href: '#servicos' }, { label: 'Planos', href: '#planos' }, { label: 'Como funciona', href: '#processo' }],
   services: [
     { title: 'Sites institucionais', description: 'Presença digital completa para apresentar sua empresa, autoridade e diferenciais.', icon: 'Building2' },
@@ -22,7 +22,7 @@ export const siteConfig = {
   ],
   commercialNotes: {
     payment: 'Pagamento por Pix ou por cartão de crédito via link de pagamento.',
-    support: 'Pequenas alterações, atualizações de conteúdo, suporte e orientações, além de ajustes pontuais no site adquirido na EcoBase. Opcional: R$ 60/mês, com até uma hora de pequenos ajustes.',
+    support: 'Pequenas alterações, atualizações de conteúdo, suporte e orientações, além de ajustes pontuais no site adquirido na Tuly. Opcional: R$ 60/mês, com até uma hora de pequenos ajustes.',
     extras: 'Novas páginas, funcionalidades ou mudanças maiores devem ser apresentadas e cobradas separadamente. Referência: R$ 100 por hora, mediante orçamento e aprovação prévia.',
   },
 } as const;

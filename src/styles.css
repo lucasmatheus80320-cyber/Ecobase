@@ -39,6 +39,9 @@
 .text-link:hover,.service-card a:hover,.footer-links a:hover{background:transparent;color:inherit;box-shadow:none;filter:brightness(1.12);transform:translateY(-1px)}
 .whatsapp:hover{background:#4F46E5;filter:brightness(1.08);box-shadow:0 0 18px #67E8F955}
 
+/* Sem alteração visual ao passar o mouse */
+.btn:hover,.text-link:hover,.service-card a:hover,.footer-links a:hover,.whatsapp:hover{background:inherit!important;color:inherit!important;border-color:inherit!important;box-shadow:none!important;filter:none!important;transform:none!important}
+
 /* Tuly / Tech Indigo brand layer */
 :root{--tuly-midnight:#090B1A;--tuly-blue:#111A3A;--tuly-indigo:#4F46E5;--tuly-cyan:#06B6D4;--tuly-aqua:#67E8F9;--tuly-white:#F8FAFC;--tuly-muted:#A8B3C7}
 .logo{font-family:'DM Mono',monospace;letter-spacing:-.08em;text-transform:none}.logo-mark,.floating-eb{font-family:'DM Mono',monospace;letter-spacing:-.12em}.about-mark>span{font-family:'DM Mono',monospace;letter-spacing:-.16em}.mini-nav b,.phone-content b{font-family:'DM Mono',monospace;letter-spacing:-.06em}

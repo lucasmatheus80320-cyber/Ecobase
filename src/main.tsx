@@ -5,6 +5,22 @@ import { ArrowUpRight, BriefcaseBusiness, Check, ChevronDown, ChevronLeft, Chevr
 import { siteConfig } from './config/site';
 import './styles.css';
 
+const normalizeTulyBrand = () => {
+  const replace = (node: Node) => {
+    if (node.nodeType === Node.TEXT_NODE && node.textContent) {
+      const next = node.textContent
+        .replace(/EcoBase/g, 'Tuly')
+        .replace(/ecobase/g, 'Tuly')
+        .replace(/ebase/g, 'tuly')
+        .replace(/\beB\b/g, 'Tuly');
+      if (next !== node.textContent) node.textContent = next;
+    } else node.childNodes.forEach(replace);
+  };
+  replace(document.body);
+};
+
+new MutationObserver(normalizeTulyBrand).observe(document.documentElement, { childList: true, subtree: true });
+
 const Icon = ({ name, size = 22 }: { name: string; size?: number }) => { const icons: Record<string, React.ElementType> = { BriefcaseBusiness, Info, LayoutGrid, PlaySquare, Building2, MousePointerClick }; const C = icons[name] ?? Sparkles; return <C size={size} strokeWidth={1.8} />; };
 const Button = ({ children, href = '#orcamento', variant = 'primary', onClick }: { children: React.ReactNode; href?: string; variant?: 'primary' | 'ghost'; onClick?: () => void }) => <a className={`btn ${variant}`} href={href} onClick={onClick}>{children}<ArrowUpRight size={17} /></a>;
 

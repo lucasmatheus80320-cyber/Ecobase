@@ -42,6 +42,18 @@
 /* Sem alteração visual ao passar o mouse */
 .btn:hover,.text-link:hover,.service-card a:hover,.footer-links a:hover,.whatsapp:hover{background:inherit!important;color:inherit!important;border-color:inherit!important;box-shadow:none!important;filter:none!important;transform:none!important}
 
+/* Ajustes finais do hero Tuly */
+.avatars span{background:#67E8F9}.avatars span:nth-child(2){background:#4F46E5}.avatars span:nth-child(3){background:#06B6D4}
+.floating-eb{width:auto;height:auto;border:0;border-radius:0;color:#F8FAFC;font-size:20px;letter-spacing:-.1em}
+
+/* Contato alinhado à paleta Tech Indigo */
+.contact-form{background:#111A3A;border-color:#4F46E566}
+.contact-form label{color:#A8B3C7}
+.contact-form input,.contact-form select,.contact-form textarea{background:#090B1A;border-color:#A8B3C733;color:#F8FAFC}
+.contact-form input::placeholder,.contact-form textarea::placeholder{color:#A8B3C799}
+.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{border-color:#06B6D4;box-shadow:0 0 0 2px #06B6D41c}
+.contact-note{color:#67E8F9}
+
 /* Tuly / Tech Indigo brand layer */
 :root{--tuly-midnight:#090B1A;--tuly-blue:#111A3A;--tuly-indigo:#4F46E5;--tuly-cyan:#06B6D4;--tuly-aqua:#67E8F9;--tuly-white:#F8FAFC;--tuly-muted:#A8B3C7}
 .logo{font-family:'DM Mono',monospace;letter-spacing:-.08em;text-transform:none}.logo-mark,.floating-eb{font-family:'DM Mono',monospace;letter-spacing:-.12em}.about-mark>span{font-family:'DM Mono',monospace;letter-spacing:-.16em}.mini-nav b,.phone-content b{font-family:'DM Mono',monospace;letter-spacing:-.06em}

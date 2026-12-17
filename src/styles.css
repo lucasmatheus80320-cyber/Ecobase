@@ -28,6 +28,11 @@
 @media(max-width:600px){.device-stage{width:100%;height:270px;transform:scale(.56);transform-origin:top center;margin-bottom:-125px}.device-stage .browser{right:28px}.device-stage .phone{right:8px}.device-stage .float-tag{right:0}}
 .plan-payment-methods{display:flex;align-items:center;gap:10px;margin:-2px 0 12px;color:#9caf9f;font-size:10px}.plan-payment-methods span{display:inline-flex;align-items:center;gap:5px}.pix-mark{font:700 9px 'DM Mono';letter-spacing:.08em;color:#67E8F9;border:1px solid #67E8F966;border-radius:4px;padding:3px 5px}.plan-payment-methods svg{color:#67E8F9}.payment-card-link{position:relative;width:18px;height:17px;display:inline-flex!important;align-items:center;justify-content:center}.payment-card-link svg:last-child{position:absolute;right:-2px;bottom:-2px;transform:rotate(-35deg);color:#FFFFFF!important}
 
+/* Refinamento das ações e do cartão de marca */
+.btn.primary:hover,.btn.ghost:hover,.text-link:hover,.service-card a:hover,.footer-links a:hover{color:#F8FAFC;border-color:#4F46E5;background-color:#4F46E5;box-shadow:0 0 0 1px #67E8F966,0 8px 24px #4F46E555}
+.about-mark>div{display:none}
+.whatsapp:hover{background:#4F46E5;box-shadow:0 0 0 1px #67E8F966,0 10px 28px #4F46E566}
+
 /* Tuly / Tech Indigo brand layer */
 :root{--tuly-midnight:#090B1A;--tuly-blue:#111A3A;--tuly-indigo:#4F46E5;--tuly-cyan:#06B6D4;--tuly-aqua:#67E8F9;--tuly-white:#F8FAFC;--tuly-muted:#A8B3C7}
 .logo{font-family:'DM Mono',monospace;letter-spacing:-.08em;text-transform:none}.logo-mark,.floating-eb{font-family:'DM Mono',monospace;letter-spacing:-.12em}.about-mark>span{font-family:'DM Mono',monospace;letter-spacing:-.16em}.mini-nav b,.phone-content b{font-family:'DM Mono',monospace;letter-spacing:-.06em}

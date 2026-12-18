@@ -21,12 +21,12 @@ const normalizeTulyBrand = () => {
 
 const removeCyanFromStyles = () => {
   document.querySelectorAll<HTMLStyleElement>('style').forEach(style => {
-    style.textContent = style.textContent?.replace(/#06B6D4([0-9A-F]{0,2})/gi, '#4F46E5$1').replace(/#67E8F9([0-9A-F]{0,2})/gi, '#4F46E5$1') ?? '';
+    style.textContent = style.textContent?.replace(/#06B6D4([0-9A-F]{0,2})/gi, '#4F46E5$1').replace(/#67E8F9([0-9A-F]{0,2})/gi, '#F8FAFC$1') ?? '';
   });
   Array.from(document.styleSheets).forEach(sheet => {
     try {
       Array.from(sheet.cssRules).forEach(rule => {
-        if (rule instanceof CSSStyleRule) rule.style.cssText = rule.style.cssText.replace(/#06B6D4([0-9A-F]{0,2})/gi, '#4F46E5$1').replace(/#67E8F9([0-9A-F]{0,2})/gi, '#4F46E5$1');
+        if (rule instanceof CSSStyleRule) rule.style.cssText = rule.style.cssText.replace(/#06B6D4([0-9A-F]{0,2})/gi, '#4F46E5$1').replace(/#67E8F9([0-9A-F]{0,2})/gi, '#F8FAFC$1');
       });
     } catch { /* folha externa não editável */ }
   });

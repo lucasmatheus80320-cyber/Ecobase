@@ -39,9 +39,6 @@ const removeCyanFromStyles = () => {
   });
 };
 
-removeCyanFromStyles();
-window.addEventListener('load', removeCyanFromStyles);
-window.setTimeout(removeCyanFromStyles, 250);
 
 new MutationObserver(normalizeTulyBrand).observe(document.documentElement, { childList: true, subtree: true });
 

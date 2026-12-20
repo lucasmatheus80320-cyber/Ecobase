@@ -26,54 +26,61 @@
 .device-stage{transform:scale(.88);transform-origin:center center}
 /* Ajuste adicional para telas pequenas */
 @media(max-width:600px){.device-stage{width:100%;height:270px;transform:scale(.56);transform-origin:top center;margin-bottom:-125px}.device-stage .browser{right:28px}.device-stage .phone{right:8px}.device-stage .float-tag{right:0}}
-.plan-payment-methods{display:flex;align-items:center;gap:10px;margin:-2px 0 12px;color:#9caf9f;font-size:10px}.plan-payment-methods span{display:inline-flex;align-items:center;gap:5px}.pix-mark{font:700 9px 'DM Mono';letter-spacing:.08em;color:#67E8F9;border:1px solid #67E8F966;border-radius:4px;padding:3px 5px}.plan-payment-methods svg{color:#67E8F9}.payment-card-link{position:relative;width:18px;height:17px;display:inline-flex!important;align-items:center;justify-content:center}.payment-card-link svg:last-child{position:absolute;right:-2px;bottom:-2px;transform:rotate(-35deg);color:#FFFFFF!important}
+.plan-payment-methods{display:flex;align-items:center;gap:10px;margin:-2px 0 12px;color:#9caf9f;font-size:10px}.plan-payment-methods span{display:inline-flex;align-items:center;gap:5px}.pix-mark{font:700 9px 'DM Mono';letter-spacing:.08em;color:#93C5FD;border:1px solid #93C5FD66;border-radius:4px;padding:3px 5px}.plan-payment-methods svg{color:#93C5FD}.payment-card-link{position:relative;width:18px;height:17px;display:inline-flex!important;align-items:center;justify-content:center}.payment-card-link svg:last-child{position:absolute;right:-2px;bottom:-2px;transform:rotate(-35deg);color:#FFFFFF!important}
 
 /* Refinamento das ações e do cartão de marca */
-.btn.primary:hover,.btn.ghost:hover,.text-link:hover,.service-card a:hover,.footer-links a:hover{color:#F8FAFC;border-color:#4F46E5;background-color:#4F46E5;box-shadow:0 0 0 1px #67E8F966,0 8px 24px #4F46E555}
+.btn.primary:hover,.btn.ghost:hover,.text-link:hover,.service-card a:hover,.footer-links a:hover{color:#F8FAFC;border-color:#3B82F6;background-color:#3B82F6;box-shadow:0 0 0 1px #93C5FD66,0 8px 24px #3B82F655}
 .about-mark>div{display:none}
-.whatsapp:hover{background:#4F46E5;box-shadow:0 0 0 1px #67E8F966,0 10px 28px #4F46E566}
+.whatsapp:hover{background:#3B82F6;box-shadow:0 0 0 1px #93C5FD66,0 10px 28px #3B82F666}
 
 /* Hover neutro: preserva a cor original dos botões */
-.btn.primary:hover{background:#4F46E5;color:#F8FAFC;box-shadow:0 0 18px #67E8F955;filter:brightness(1.08);transform:translateY(-2px)}
-.btn.ghost:hover{background:transparent;color:inherit;border-color:#67E8F9;box-shadow:0 0 14px #67E8F933}
+.btn.primary:hover{background:#3B82F6;color:#F8FAFC;box-shadow:0 0 18px #93C5FD55;filter:brightness(1.08);transform:translateY(-2px)}
+.btn.ghost:hover{background:transparent;color:inherit;border-color:#93C5FD;box-shadow:0 0 14px #93C5FD33}
 .text-link:hover,.service-card a:hover,.footer-links a:hover{background:transparent;color:inherit;box-shadow:none;filter:brightness(1.12);transform:translateY(-1px)}
-.whatsapp:hover{background:#4F46E5;filter:brightness(1.08);box-shadow:0 0 18px #67E8F955}
+.whatsapp:hover{background:#3B82F6;filter:brightness(1.08);box-shadow:0 0 18px #93C5FD55}
 
 /* Sem alteração visual ao passar o mouse */
 .btn:hover,.text-link:hover,.service-card a:hover,.footer-links a:hover,.whatsapp:hover{background:inherit!important;color:inherit!important;border-color:inherit!important;box-shadow:none!important;filter:none!important;transform:none!important}
 
 /* Ajustes finais do hero Tuly */
-.avatars span{background:#67E8F9}.avatars span:nth-child(2){background:#4F46E5}.avatars span:nth-child(3){background:#06B6D4}
+.avatars span{background:#93C5FD}.avatars span:nth-child(2){background:#3B82F6}.avatars span:nth-child(3){background:#60A5FA}
 .floating-eb{width:auto;height:auto;border:0;border-radius:0;color:#F8FAFC;font-size:20px;letter-spacing:-.1em}
-.logo-mark{position:relative;overflow:hidden;width:34px;height:34px;border:0;border-radius:8px;background:url('/Ecobase/tuly-logo.png') center/contain no-repeat;font-size:0;letter-spacing:0;animation:tuly-logo-build 1.4s cubic-bezier(.2,.8,.2,1) both}.logo-mark::after{content:'';position:absolute;left:-20%;right:-20%;top:-8%;height:2px;background:#4F46E5;box-shadow:0 0 8px #4F46E5;opacity:0;animation:tuly-logo-scan 1.1s .25s ease-out both}.logo:hover .logo-mark,.logo:focus-visible .logo-mark{animation:tuly-logo-build .8s cubic-bezier(.2,.8,.2,1) both}.logo>span:not(.logo-mark){display:none}@keyframes tuly-logo-build{0%{opacity:0;clip-path:inset(0 100% 0 0);filter:brightness(1.8)}55%{opacity:1;clip-path:inset(0 0 0 0);filter:brightness(1.25)}100%{opacity:1;clip-path:inset(0);filter:brightness(1)}}@keyframes tuly-logo-scan{0%{transform:translateY(-8px);opacity:0}25%{opacity:.95}100%{transform:translateY(42px);opacity:0}}.floating-eb{width:38px;height:38px;border:0;border-radius:50%;background:url('/Ecobase/tuly-logo.png') center/contain no-repeat;font-size:0;color:transparent;letter-spacing:0}
-.about-mark{background-color:#DDE4FB;background-image:url('/Ecobase/tuly-logo.png');background-position:center;background-repeat:no-repeat;background-size:42%}.about-mark>span,.about-mark>div{display:none}
+.logo-mark{position:relative;overflow:hidden;width:34px;height:34px;border:0;border-radius:8px;background:url('/Ecobase/tuly-logo.png') center/contain no-repeat;font-size:0;letter-spacing:0;animation:tuly-logo-build 1.4s cubic-bezier(.2,.8,.2,1) both}.logo-mark::after{content:'';position:absolute;left:-20%;right:-20%;top:-8%;height:2px;background:#3B82F6;box-shadow:0 0 8px #3B82F6;opacity:0;animation:tuly-logo-scan 1.1s .25s ease-out both}.logo:hover .logo-mark,.logo:focus-visible .logo-mark{animation:tuly-logo-build .8s cubic-bezier(.2,.8,.2,1) both}.logo>span:not(.logo-mark){display:none}@keyframes tuly-logo-build{0%{opacity:0;clip-path:inset(0 100% 0 0);filter:brightness(1.8)}55%{opacity:1;clip-path:inset(0 0 0 0);filter:brightness(1.25)}100%{opacity:1;clip-path:inset(0);filter:brightness(1)}}@keyframes tuly-logo-scan{0%{transform:translateY(-8px);opacity:0}25%{opacity:.95}100%{transform:translateY(42px);opacity:0}}.floating-eb{width:38px;height:38px;border:0;border-radius:50%;background:url('/Ecobase/tuly-logo.png') center/contain no-repeat;font-size:0;color:transparent;letter-spacing:0}
+.about-mark{background-color:#DCE8F8;background-image:url('/Ecobase/tuly-logo.png');background-position:center;background-repeat:no-repeat;background-size:42%}.about-mark>span,.about-mark>div{display:none}
 .header .logo-mark,footer .logo-mark{width:112px;height:38px;border-radius:6px;background-size:contain}
-.floating-eb{position:relative;background:#111A3A!important;font-family:Manrope,system-ui,sans-serif;font-size:0!important;display:grid;place-items:center}.floating-eb::before,.floating-eb::after{content:'T';position:absolute;color:#F8FAFC;font-size:18px;font-weight:800;line-height:1}.floating-eb::before{transform:translateX(-5px)}.floating-eb::after{transform:translateX(5px) rotate(180deg)}
+.floating-eb{position:relative;background:#102238!important;font-family:Manrope,system-ui,sans-serif;font-size:0!important;display:grid;place-items:center}.floating-eb::before,.floating-eb::after{content:'T';position:absolute;color:#F8FAFC;font-size:18px;font-weight:800;line-height:1}.floating-eb::before{transform:translateX(-5px)}.floating-eb::after{transform:translateX(5px) rotate(180deg)}
 .logo{gap:0}.logo-mark{background-image:none!important;width:auto!important;min-width:112px}.logo-mark::before{content:'>_Tuly';font-family:'DM Mono',monospace;font-size:20px;font-weight:500;letter-spacing:-.08em;color:#F8FAFC;white-space:nowrap}.logo::after{content:'Tech';margin-left:2px;color:#F8FAFC!important;font-family:'DM Mono',monospace;font-size:20px;font-weight:500;letter-spacing:-.08em;line-height:1;white-space:nowrap}
+.header .logo-mark,footer .logo-mark{min-width:0;width:auto;height:auto;overflow:visible;animation:none;border-radius:0}
+.logo-mark::after{display:none}
+.logo::after{content:none}
+.logo-mark::before{content:'>_Tuly Tech';font-size:20px;letter-spacing:-.06em}
+.btn.primary,.whatsapp{background:#2563EB;color:#F8FAFC}
+.btn.primary:hover,.whatsapp:hover{background:#2563EB!important}
+.browser,.phone{border-color:#2563EB}
 .eyebrow,.kicker,.contact-note,.benefit .icon-box,.benefit .icon-box svg,.icon-box,.icon-box svg,.mini-hero em,.phone-content em{color:#F8FAFC!important}.benefit .icon-box,.icon-box{border-color:#F8FAFC!important}.contact-note svg{color:#F8FAFC!important}
 .hero-slogan::before,.custom-form-label,.plan-name,.popular,.service-number,.proof b{color:#F8FAFC!important}
-.whatsapp{background:#111A3A;border:1px solid #4F46E5;box-shadow:0 8px 24px #090B1A88}.whatsapp:hover{background:#111A3A;box-shadow:0 0 0 2px #4F46E555,0 10px 30px #090B1A99}
+.whatsapp{background:#102238;border:1px solid #3B82F6;box-shadow:0 8px 24px #0A102088}.whatsapp:hover{background:#102238;box-shadow:0 0 0 2px #3B82F655,0 10px 30px #0A102099}
 
 /* Contato alinhado à paleta Tech Indigo */
-.contact-form{background:#111A3A;border-color:#4F46E566}
+.contact-form{background:#102238;border-color:#3B82F666}
 .contact-form label{color:#A8B3C7}
-.contact-form input,.contact-form select,.contact-form textarea{background:#090B1A;border-color:#A8B3C733;color:#F8FAFC}
+.contact-form input,.contact-form select,.contact-form textarea{background:#0A1020;border-color:#A8B3C733;color:#F8FAFC}
 .contact-form input::placeholder,.contact-form textarea::placeholder{color:#A8B3C799}
-.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{border-color:#06B6D4;box-shadow:0 0 0 2px #06B6D41c}
-.contact-note{color:#67E8F9}
+.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{border-color:#60A5FA;box-shadow:0 0 0 2px #60A5FA1c}
+.contact-note{color:#93C5FD}
 .hero-slogan{margin-top:34px}
-.browser{background:#111A3A;border-color:#4F46E5}.browser-content{background:#111A3A}.browser-bar small{color:#A8B3C7}.browser-bar span{background:#67E8F9}.mini-nav{color:#F8FAFC}.mini-nav i{background:#A8B3C733}.mini-hero small,.phone-content small{color:#67E8F9}.mini-cards i{background:#312E81}.mini-cards i:nth-child(2){background:#4F46E5}.mini-cards i:nth-child(3){background:#164E63}.phone{background:#090B1A;border-color:#4F46E5}.phone-speaker{background:#4F46E5}.phone-content{background:linear-gradient(150deg,#111A3A,#090B1A);color:#F8FAFC}.phone-orb{color:#67E8F9}.phone-button{background:#A8B3C7}.float-tag{background:#F8FAFC;color:#111A3A}.float-tag span{color:#06B6D4}
-.mini-orb,.phone-orb{color:#111A3A}
+.browser{background:#102238;border-color:#3B82F6}.browser-content{background:#102238}.browser-bar small{color:#A8B3C7}.browser-bar span{background:#93C5FD}.mini-nav{color:#F8FAFC}.mini-nav i{background:#A8B3C733}.mini-hero small,.phone-content small{color:#93C5FD}.mini-cards i{background:#1E3A6D}.mini-cards i:nth-child(2){background:#3B82F6}.mini-cards i:nth-child(3){background:#1E3A5F}.phone{background:#0A1020;border-color:#3B82F6}.phone-speaker{background:#3B82F6}.phone-content{background:linear-gradient(150deg,#102238,#0A1020);color:#F8FAFC}.phone-orb{color:#93C5FD}.phone-button{background:#A8B3C7}.float-tag{background:#F8FAFC;color:#102238}.float-tag span{color:#60A5FA}
+.mini-orb,.phone-orb{color:#102238}
 .mini-orb,.phone-orb{visibility:hidden}
 .mini-orb,.phone-orb{font-size:0!important}
-.kicker,.eyebrow,.contact-note,.mini-hero small,.phone-content small{color:#4F46E5}
-.kicker span,.browser-bar span,.float-tag span{background:#4F46E5;box-shadow:0 0 0 5px #4F46E51c}
-.avatars span{background:#4F46E5}.avatars span:nth-child(2){background:#111A3A}.avatars span:nth-child(3){background:#4F46E5}
-.pix-mark{color:#4F46E5;border-color:#4F46E566}.plan-payment-methods svg{color:#4F46E5}
+.kicker,.eyebrow,.contact-note,.mini-hero small,.phone-content small{color:#3B82F6}
+.kicker span,.browser-bar span,.float-tag span{background:#3B82F6;box-shadow:0 0 0 5px #3B82F61c}
+.avatars span{background:#3B82F6}.avatars span:nth-child(2){background:#102238}.avatars span:nth-child(3){background:#3B82F6}
+.pix-mark{color:#3B82F6;border-color:#3B82F666}.plan-payment-methods svg{color:#3B82F6}
 .floating-eb{border-color:transparent;color:#F8FAFC}
-.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{border-color:#4F46E5;box-shadow:0 0 0 2px #4F46E51c}
+.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{border-color:#3B82F6;box-shadow:0 0 0 2px #3B82F61c}
 
 /* Tuly / Tech Indigo brand layer */
-:root{--tuly-midnight:#090B1A;--tuly-blue:#111A3A;--tuly-indigo:#4F46E5;--tuly-cyan:#06B6D4;--tuly-aqua:#67E8F9;--tuly-white:#F8FAFC;--tuly-muted:#A8B3C7}
+:root{--tuly-midnight:#0A1020;--tuly-blue:#102238;--tuly-indigo:#3B82F6;--tuly-cyan:#60A5FA;--tuly-aqua:#93C5FD;--tuly-white:#F8FAFC;--tuly-muted:#A8B3C7}
 .logo{font-family:'DM Mono',monospace;letter-spacing:-.08em;text-transform:none}.logo-mark,.floating-eb{font-family:'DM Mono',monospace;letter-spacing:-.12em}.about-mark>span{font-family:'DM Mono',monospace;letter-spacing:-.16em}.mini-nav b,.phone-content b{font-family:'DM Mono',monospace;letter-spacing:-.06em}
-:root{color:#F8FAFC;background:#090B1A}body{background:#F8FAFC;color:#090B1A}.header,.hero,.contact,footer{background:#090B1A}.benefits,.pricing,.contact-form{background:#111A3A}.btn.primary{background:#4F46E5;color:#F8FAFC}.btn.primary:hover{background:#06B6D4}.btn.ghost:hover{border-color:#4F46E5;color:#67E8F9}.kicker,.eyebrow{color:#67E8F9}.kicker span{background:#06B6D4;box-shadow:0 0 0 5px #06B6D41c}.hero h1,.contact h2{color:#F8FAFC}.hero h1 em,.contact h2 em,.mini-hero em,.phone-content em{color:#67E8F9}.glow{background:#4F46E52e}.browser{background:#111A3A;border-color:#4F46E566}.mini-line{background:#4F46E5}.mini-orb{background:radial-gradient(circle at 35% 30%,#67E8F9,#4F46E5 42%,#111A3A 70%);box-shadow:0 0 35px #4F46E566}.benefit .icon-box,.icon-box{border-color:#06B6D466;color:#67E8F9}.plan:hover{border-color:#06B6D4;box-shadow:0 0 22px #06B6D433,0 18px 35px #0004}.plan li svg,.services-arrow,.contact-modal-links a>svg:first-child{color:#67E8F9}.about{background:#E8ECFA}.about-mark{background:#DDE4FB;border-color:#A5B4FC;color:#111A3A}.about-mark>span{color:#4F46E5}.about .eyebrow{color:#4F46E5}.section-intro .eyebrow,.process span{color:#4F46E5}.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{border-color:#06B6D4}.whatsapp{background:#4F46E5;color:#F8FAFC}.whatsapp:hover{background:#06B6D4}.floating-eb{border-color:#67E8F9;color:#F8FAFC}
+:root{color:#F8FAFC;background:#0A1020}body{background:#F8FAFC;color:#0A1020}.header,.hero,.contact,footer{background:#0A1020}.benefits,.pricing,.contact-form{background:#102238}.btn.primary{background:#3B82F6;color:#F8FAFC}.btn.primary:hover{background:#60A5FA}.btn.ghost:hover{border-color:#3B82F6;color:#93C5FD}.kicker,.eyebrow{color:#93C5FD}.kicker span{background:#60A5FA;box-shadow:0 0 0 5px #60A5FA1c}.hero h1,.contact h2{color:#F8FAFC}.hero h1 em,.contact h2 em,.mini-hero em,.phone-content em{color:#93C5FD}.glow{background:#3B82F62e}.browser{background:#102238;border-color:#3B82F666}.mini-line{background:#3B82F6}.mini-orb{background:radial-gradient(circle at 35% 30%,#93C5FD,#3B82F6 42%,#102238 70%);box-shadow:0 0 35px #3B82F666}.benefit .icon-box,.icon-box{border-color:#60A5FA66;color:#93C5FD}.plan:hover{border-color:#60A5FA;box-shadow:0 0 22px #60A5FA33,0 18px 35px #0004}.plan li svg,.services-arrow,.contact-modal-links a>svg:first-child{color:#93C5FD}.about{background:#E8F1FC}.about-mark{background:#DCE8F8;border-color:#93C5FD;color:#102238}.about-mark>span{color:#3B82F6}.about .eyebrow{color:#3B82F6}.section-intro .eyebrow,.process span{color:#3B82F6}.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{border-color:#60A5FA}.whatsapp{background:#3B82F6;color:#F8FAFC}.whatsapp:hover{background:#60A5FA}.floating-eb{border-color:#93C5FD;color:#F8FAFC}

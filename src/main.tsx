@@ -12,7 +12,8 @@ const normalizeTulyBrand = () => {
         .replace(/EcoBase/g, 'Tuly')
         .replace(/ecobase/g, 'Tuly')
         .replace(/ebase/g, 'tuly')
-        .replace(/\beB\b/g, 'Tuly');
+        .replace(/\beB\b/g, 'Tuly Tech')
+        .replace(/Tuly(?! Tech)/g, 'Tuly Tech');
       if (next !== node.textContent) node.textContent = next;
     } else node.childNodes.forEach(replace);
   };

@@ -47,6 +47,9 @@
 .floating-eb{width:auto;height:auto;border:0;border-radius:0;color:#F8FAFC;font-size:20px;letter-spacing:-.1em}
 .logo-mark{position:relative;overflow:hidden;width:34px;height:34px;border:0;border-radius:8px;background:url('/Ecobase/tuly-logo.png') center/contain no-repeat;font-size:0;letter-spacing:0;animation:tuly-logo-build 1.4s cubic-bezier(.2,.8,.2,1) both}.logo-mark::after{content:'';position:absolute;left:-20%;right:-20%;top:-8%;height:2px;background:#4F46E5;box-shadow:0 0 8px #4F46E5;opacity:0;animation:tuly-logo-scan 1.1s .25s ease-out both}.logo:hover .logo-mark,.logo:focus-visible .logo-mark{animation:tuly-logo-build .8s cubic-bezier(.2,.8,.2,1) both}.logo>span:not(.logo-mark){display:none}@keyframes tuly-logo-build{0%{opacity:0;clip-path:inset(0 100% 0 0);filter:brightness(1.8)}55%{opacity:1;clip-path:inset(0 0 0 0);filter:brightness(1.25)}100%{opacity:1;clip-path:inset(0);filter:brightness(1)}}@keyframes tuly-logo-scan{0%{transform:translateY(-8px);opacity:0}25%{opacity:.95}100%{transform:translateY(42px);opacity:0}}.floating-eb{width:38px;height:38px;border:0;border-radius:50%;background:url('/Ecobase/tuly-logo.png') center/contain no-repeat;font-size:0;color:transparent;letter-spacing:0}
 .about-mark{background-color:#DDE4FB;background-image:url('/Ecobase/tuly-logo.png');background-position:center;background-repeat:no-repeat;background-size:42%}.about-mark>span,.about-mark>div{display:none}
+.header .logo-mark,footer .logo-mark{width:112px;height:38px;border-radius:6px;background-size:contain}
+.logo::after{content:'Tech';margin-left:8px;color:#F8FAFC;font-family:'DM Mono',monospace;font-size:14px;letter-spacing:-.06em}
+.whatsapp{background:#111A3A;border:1px solid #4F46E5;box-shadow:0 8px 24px #090B1A88}.whatsapp:hover{background:#111A3A;box-shadow:0 0 0 2px #4F46E555,0 10px 30px #090B1A99}
 
 /* Contato alinhado à paleta Tech Indigo */
 .contact-form{background:#111A3A;border-color:#4F46E566}

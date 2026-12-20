@@ -1,5 +1,5 @@
 export const siteConfig = {
-  brand: 'Tuly',
+  brand: 'Tuly Tech',
   whatsappNumber: '5511999990000', // Número fictício provisório — substitua antes da publicação.
   instagramUrl: 'https://www.instagram.com/_ecobase_/',
   email: 'ecobase.studio@gmail.com',

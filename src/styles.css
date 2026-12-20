@@ -49,7 +49,7 @@
 .about-mark{background-color:#DDE4FB;background-image:url('/Ecobase/tuly-logo.png');background-position:center;background-repeat:no-repeat;background-size:42%}.about-mark>span,.about-mark>div{display:none}
 .header .logo-mark,footer .logo-mark{width:112px;height:38px;border-radius:6px;background-size:contain}
 .floating-eb{position:relative;background:#111A3A!important;font-family:Manrope,system-ui,sans-serif;font-size:0!important;display:grid;place-items:center}.floating-eb::before,.floating-eb::after{content:'T';position:absolute;color:#F8FAFC;font-size:18px;font-weight:800;line-height:1}.floating-eb::before{transform:translateX(-5px)}.floating-eb::after{transform:translateX(5px) rotate(180deg)}
-.logo{gap:0}.logo::after{content:'Tech';margin-left:0;color:#F8FAFC;font-family:Manrope,system-ui,sans-serif;font-size:20px;font-weight:800;letter-spacing:-.08em;line-height:1}
+.logo{gap:0}.logo::after{content:'Tech';margin-left:0;color:#F8FAFC;font-family:'DM Mono',monospace;font-size:20px;font-weight:500;letter-spacing:-.08em;line-height:1}
 .eyebrow,.kicker,.contact-note,.benefit .icon-box,.benefit .icon-box svg,.icon-box,.icon-box svg,.mini-hero em,.phone-content em{color:#F8FAFC!important}.benefit .icon-box,.icon-box{border-color:#F8FAFC!important}.contact-note svg{color:#F8FAFC!important}
 .whatsapp{background:#111A3A;border:1px solid #4F46E5;box-shadow:0 8px 24px #090B1A88}.whatsapp:hover{background:#111A3A;box-shadow:0 0 0 2px #4F46E555,0 10px 30px #090B1A99}
 

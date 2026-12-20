@@ -21,19 +21,27 @@ const normalizeTulyBrand = () => {
 };
 
 const removeCyanFromStyles = () => {
+  const palette: [RegExp, string][] = [
+    [/#0A0F0D/gi, '#090B1A'], [/#14221C/gi, '#102238'], [/#4F46E5/gi, '#3B82F6'],
+    [/#22C55E/gi, '#3B82F6'], [/#06B6D4/gi, '#60A5FA'], [/#67E8F9/gi, '#93C5FD'],
+    [/#F8FAFC/gi, '#F5F7F6'], [/#86EFAC/gi, '#93C5FD']
+  ];
+  const applyPalette = (value: string) => palette.reduce((current, [pattern, replacement]) => current.replace(pattern, replacement), value);
   document.querySelectorAll<HTMLStyleElement>('style').forEach(style => {
-    style.textContent = style.textContent?.replace(/#06B6D4([0-9A-F]{0,2})/gi, '#F8FAFC$1').replace(/#67E8F9([0-9A-F]{0,2})/gi, '#F8FAFC$1') ?? '';
+    style.textContent = applyPalette(style.textContent ?? '');
   });
   Array.from(document.styleSheets).forEach(sheet => {
     try {
       Array.from(sheet.cssRules).forEach(rule => {
-        if (rule instanceof CSSStyleRule) rule.style.cssText = rule.style.cssText.replace(/#06B6D4([0-9A-F]{0,2})/gi, '#F8FAFC$1').replace(/#67E8F9([0-9A-F]{0,2})/gi, '#F8FAFC$1');
+        if (rule instanceof CSSStyleRule) rule.style.cssText = applyPalette(rule.style.cssText);
       });
     } catch { /* folha externa não editável */ }
   });
 };
 
 removeCyanFromStyles();
+window.addEventListener('load', removeCyanFromStyles);
+window.setTimeout(removeCyanFromStyles, 250);
 
 new MutationObserver(normalizeTulyBrand).observe(document.documentElement, { childList: true, subtree: true });
 

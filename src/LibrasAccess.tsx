@@ -56,6 +56,13 @@ export function LibrasAccess() {
   const dialog = useRef<HTMLDialogElement>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
+  const [interpreterOpen, setInterpreterOpen] = useState(false);
+  const interpreterButton = useRef<HTMLElement | null>(null);
+
+  function closeInterpreter() {
+    interpreterButton.current?.click();
+    setInterpreterOpen(false);
+  }
 
   async function openInterpreter() {
     setLoading(true);
@@ -63,8 +70,10 @@ export function LibrasAccess() {
     try {
       const button = await loadInterpreter();
       dialog.current?.close();
-      button.click();
+      interpreterButton.current = button;
+      if (!interpreterOpen) button.click();
       button.style.display = 'none';
+      setInterpreterOpen(true);
     } catch {
       setError(true);
     } finally {
@@ -77,6 +86,9 @@ export function LibrasAccess() {
       <button className="libras-launch" type="button" onClick={() => dialog.current?.showModal()} aria-haspopup="dialog">
         <Hand size={21} aria-hidden="true" /> <span>Libras</span>
       </button>
+      {interpreterOpen && <button className="libras-stop" type="button" onClick={closeInterpreter} aria-label="Fechar intérprete de Libras">
+        <X size={22} aria-hidden="true" /> <span>Fechar Libras</span>
+      </button>}
       <dialog ref={dialog} className="libras-dialog" aria-labelledby="libras-title" onClick={event => {
         if (event.target === event.currentTarget) dialog.current?.close();
       }}>

@@ -20,6 +20,12 @@ function App() { const [faq, setFaq] = useState<number | null>(0); const [form, 
 useEffect(() => {
   const selector = 'a, button';
   let active: HTMLElement | null = null;
+  const tap = (event: PointerEvent) => {
+    if (event.pointerType !== 'touch') return;
+    const target = (event.target as HTMLElement | null)?.closest<HTMLElement>(selector);
+    if (!target || target.matches(':disabled, [aria-disabled="true"]')) return;
+    navigator.vibrate?.(12);
+  };
   const reset = (element: HTMLElement | null) => {
     if (!element) return;
     element.classList.remove('magnetic-active');
@@ -43,9 +49,11 @@ useEffect(() => {
   const leave = (event: PointerEvent) => {
     if (event.pointerType === 'mouse' && active && !active.contains(event.relatedTarget as Node | null)) reset(active);
   };
+  document.addEventListener('pointerdown', tap, { passive: true });
   document.addEventListener('pointermove', move);
   document.addEventListener('pointerout', leave);
   return () => {
+    document.removeEventListener('pointerdown', tap);
     document.removeEventListener('pointermove', move);
     document.removeEventListener('pointerout', leave);
     reset(active);

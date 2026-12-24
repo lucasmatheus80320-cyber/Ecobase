@@ -17,6 +17,40 @@ function CustomPlanForm({ options, onSelection }: { options: readonly string[]; 
 function SectionIntro({ eyebrow, title, text, light = false }: { eyebrow: string; title: string; text?: string; light?: boolean }) { return <div className={`section-intro ${light ? 'light' : ''}`}><span className="eyebrow">{eyebrow}</span><h2>{title.replace(/\.$/, '')}</h2>{text && <p>{text}</p>}</div>; }
 
 function App() { const [faq, setFaq] = useState<number | null>(0); const [form, setForm] = useState({ name: '', email: '', service: 'Site institucional', payment: 'Pix', message: '' }); const [sent, setSent] = useState(false); const [planPage, setPlanPage] = useState(0); const [servicePage, setServicePage] = useState(0); const [customSelection, setCustomSelection] = useState<string[]>([]); const [contactOpen, setContactOpen] = useState(false); const whatsapp = siteConfig.whatsappNumber ? `https://wa.me/${siteConfig.whatsappNumber}` : ''; const choosePlan = (planName: string, features: readonly string[]) => { const selectedPlan = siteConfig.plans.find(plan => plan.name === planName); const details = planName === 'Personalizado' ? `Descrição: ${selectedPlan?.description ?? 'Plano personalizado'}. Recursos desejados: ${customSelection.length ? customSelection.join(', ') : 'a definir em conversa'}.` : `Descrição: ${selectedPlan?.description ?? ''} Características do plano: ${features.join(', ')}.`; setForm(current => ({ ...current, service: `Plano ${planName}`, message: details })); }; const submit = (e: React.FormEvent) => { e.preventDefault(); track('form_submit', { service: form.service, payment: form.payment }); const text = `Olá, ecoBase! Meu nome é ${form.name}. Tenho interesse em ${form.service}. Forma de pagamento: ${form.payment}. ${form.message}`; if (whatsapp) window.open(`${whatsapp}?text=${encodeURIComponent(text)}`, '_blank'); else setSent(true); }; useEffect(() => { if (!contactOpen) return; const handleKeyDown = (event: KeyboardEvent) => { if (event.key === 'Escape') setContactOpen(false); }; document.addEventListener('keydown', handleKeyDown); return () => document.removeEventListener('keydown', handleKeyDown); }, [contactOpen]);
+useEffect(() => {
+  const selector = 'a, button';
+  let active: HTMLElement | null = null;
+  const reset = (element: HTMLElement | null) => {
+    if (!element) return;
+    element.classList.remove('magnetic-active');
+    element.style.setProperty('--mag-x', '0px');
+    element.style.setProperty('--mag-y', '0px');
+    if (active === element) active = null;
+  };
+  const move = (event: PointerEvent) => {
+    if (event.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const target = (event.target as HTMLElement | null)?.closest<HTMLElement>(selector) ?? null;
+    if (active && active !== target) reset(active);
+    if (!target) return;
+    active = target;
+    const rect = target.getBoundingClientRect();
+    const dx = event.clientX - (rect.left + rect.width / 2);
+    const dy = event.clientY - (rect.top + rect.height / 2);
+    target.style.setProperty('--mag-x', `${Math.max(-7, Math.min(7, dx * 0.16))}px`);
+    target.style.setProperty('--mag-y', `${Math.max(-7, Math.min(7, dy * 0.16))}px`);
+    target.classList.add('magnetic-active');
+  };
+  const leave = (event: PointerEvent) => {
+    if (event.pointerType === 'mouse' && active && !active.contains(event.relatedTarget as Node | null)) reset(active);
+  };
+  document.addEventListener('pointermove', move);
+  document.addEventListener('pointerout', leave);
+  return () => {
+    document.removeEventListener('pointermove', move);
+    document.removeEventListener('pointerout', leave);
+    reset(active);
+  };
+}, []);
 const faqs = [{ q: 'Quanto custa criar um site?', a: 'Cada projeto é dimensionado de acordo com o objetivo, escopo e nível de personalização. Por isso, trabalhamos com orçamento sob medida e transparente.' }, { q: 'A ecoBase também publica o site?', a: 'Sim. Orientamos a publicação e entregamos tudo preparado para o ambiente escolhido, incluindo GitHub Pages quando fizer sentido.' }, { q: 'O site funciona bem no celular?', a: 'Sim. Responsividade é parte essencial do nosso processo: o layout é pensado para telas grandes, tablets e celulares.' }, { q: 'Posso atualizar o conteúdo depois?', a: 'Sim. Entregamos a estrutura organizada e podemos combinar um formato de evolução que faça sentido para sua operação.' }];
 return <div id="top"><Header/><svg className="snake-line" viewBox="0 0 1600 1200" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" className="snake-main" d="M-160 760 C40 760 110 650 300 650 S520 560 700 620 S920 700 1080 520 S1350 370 1760 500"/></svg><main><section className="hero"><div className="container hero-grid"><div className="hero-copy"><h1>{siteConfig.hero.title}</h1><p>{siteConfig.hero.subtitle}</p><p className="hero-slogan">{siteConfig.hero.slogan}</p><div className="hero-actions"><Button>Solicitar orçamento</Button><a className="text-link" href="#servicos">Conhecer soluções <ArrowUpRight size={17}/></a></div><div className="proof"><div className="avatars"><span/><span/><span/></div><span>Uma presença digital que<br/><b>trabalha por você.</b></span></div></div><DeviceMockup/></div></section>
 <section className="benefits"><div className="container benefit-grid"><div className="benefit-intro"><span className="eyebrow">por que ecobase</span><h2>Qualidade de verdade, sem complicação.</h2><p>Você não precisa escolher entre um site bonito e um investimento inteligente.</p></div>{[{ icon: Zap, title: 'Preço justo', text: 'Soluções pensadas para entregar valor em cada etapa.' }, { icon: Smartphone, title: '100% responsivo', text: 'Uma experiência consistente em qualquer tela.' }, { icon: Rocket, title: 'Performance', text: 'Sites rápidos, objetivos e preparados para crescer.' }].map(({ icon: I, title, text }) => <div className="benefit" key={title}><div className="icon-box"><I/></div><h3>{title}</h3><p>{text}</p></div>)}</div></section>

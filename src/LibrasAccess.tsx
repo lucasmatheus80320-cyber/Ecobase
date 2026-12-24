@@ -169,11 +169,11 @@ export function LibrasAccess() {
 
   return (
     <>
-      <button className="libras-launch" type="button" onClick={() => dialog.current?.showModal()} aria-haspopup="dialog">
+      <button className="libras-launch" type="button" onClick={() => dialog.current?.showModal()} aria-haspopup="dialog" aria-label="Acessibilidade" title="Acessibilidade">
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <circle cx="10" cy="4" r="2" />
           <path d="M10 7v7h7l3 6 2-1M10 10h6M7 9a7 7 0 1 0 8 11" />
-        </svg> <span>Acessibilidade</span>
+        </svg>
       </button>
       {(visualAccess || silentAccess || interpreterOpen || reader.enabled || reader.error) && <div className="access-active" aria-label="Recursos ativos">
         {visualAccess && <button type="button" onClick={() => setVisualAccess(false)} aria-label="Fechar modo visual">Visual <X size={17} /></button>}

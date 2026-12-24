@@ -129,22 +129,24 @@ export function LibrasAccess() {
   return (
     <>
       <button className="libras-launch" type="button" onClick={() => dialog.current?.showModal()} aria-haspopup="dialog">
-        <Hand size={21} aria-hidden="true" /> <span>Libras</span>
+        <Hand size={21} aria-hidden="true" /> <span>Modo surdo</span>
       </button>
-      {interpreterOpen && <button className="libras-stop" type="button" onClick={closeInterpreter} aria-label="Fechar intérprete de Libras">
-        <X size={22} aria-hidden="true" /> <span>Fechar Libras</span>
-      </button>}
       <dialog ref={dialog} className="libras-dialog" aria-labelledby="libras-title" onClick={event => {
         if (event.target === event.currentTarget) dialog.current?.close();
       }}>
         <div className="libras-content">
           <button className="libras-close" type="button" aria-label="Fechar janela de Libras" onClick={() => dialog.current?.close()}><X size={22} /></button>
           <GuideCharacter />
-          <h2 id="libras-title">Acessibilidade em Libras</h2>
-          <p>Olá! Ative o intérprete VLibras para traduzir os textos do site em Língua Brasileira de Sinais.</p>
-          <p>Após abrir o intérprete, selecione um texto da página para traduzi-lo.</p>
-          <button className="libras-open" type="button" disabled={loading} onClick={openInterpreter}>
-            {loading ? 'Carregando intérprete…' : 'Abrir intérprete em Libras'}
+          <h2 id="libras-title">Modo surdo</h2>
+          <p>Ative a tradução dos textos do site em Libras. Com o modo ativo, selecione um texto para traduzi-lo.</p>
+          <p role="status">Modo {interpreterOpen ? 'ativado' : 'desativado'}</p>
+          <button className="libras-open" type="button" disabled={loading} onClick={() => {
+            if (interpreterOpen) {
+              closeInterpreter();
+              dialog.current?.close();
+            } else void openInterpreter();
+          }}>
+            {loading ? 'Carregando intérprete…' : interpreterOpen ? 'Desativar modo surdo' : 'Ativar modo surdo'}
           </button>
           {error && <p role="alert">Não foi possível carregar o intérprete. Tente novamente ou acesse o <a href="https://www.vlibras.gov.br/" target="_blank" rel="noreferrer">site do VLibras</a>.</p>}
         </div>

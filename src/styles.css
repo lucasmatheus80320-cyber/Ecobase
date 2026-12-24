@@ -196,3 +196,7 @@ a, button { transition-property: transform, color, background-color, border-colo
   .magnetic-active { transform: none !important; }
   a:active, button:active { transform: scale(.97); transition-duration: .12s; }
 }
+
+.contact-channel-unavailable{display:flex;align-items:center;gap:13px;padding:14px 15px;border:1px solid #ffffff16;border-radius:12px;color:#a8b3c7;opacity:.65;cursor:default}
+.contact-channel-unavailable>svg{color:#93c5fd;flex-shrink:0}
+.contact-coming-soon{margin-left:auto;border:1px solid #93c5fd55;border-radius:999px;padding:4px 9px;font-size:11px;white-space:nowrap;color:#cbd5e1;background:#ffffff0a}

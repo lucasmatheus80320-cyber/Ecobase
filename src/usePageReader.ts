@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 
 type ReaderState = 'idle' | 'playing' | 'paused';
+const textSelector = 'main h1, main h2, main h3, main p, main li, main figcaption';
 
 function pageText(): string[] {
-  const nodes = document.querySelectorAll<HTMLElement>('main h1, main h2, main h3, main p, main li');
+  const nodes = document.querySelectorAll<HTMLElement>(textSelector);
   const chunks: string[] = [];
   nodes.forEach(node => {
     if (node.closest('[aria-hidden="true"], [hidden], form, dialog') || !node.getClientRects().length) return;
@@ -24,6 +25,7 @@ function pageText(): string[] {
 
 export function usePageReader() {
   const [state, setState] = useState<ReaderState>('idle');
+  const [enabled, setEnabled] = useState(false);
   const [error, setError] = useState('');
   const generation = useRef(0);
   const utterance = useRef<SpeechSynthesisUtterance | null>(null);
@@ -34,20 +36,22 @@ export function usePageReader() {
     if (supported) window.speechSynthesis.cancel();
     utterance.current = null;
     setState('idle');
+    setEnabled(false);
     setError('');
   }
 
-  function start() {
+  function start(text?: string) {
     if (!supported) {
       setError('A leitura em voz alta não está disponível neste navegador.');
       return;
     }
-    const chunks = pageText();
+    const chunks = text ? (text.match(/.{1,200}(?:\s|$)|\S{1,200}/g) ?? [text]) : pageText();
     if (!chunks.length) {
       setError('Nenhum texto disponível para leitura nesta página.');
       return;
     }
     const current = ++generation.current;
+    setEnabled(true);
     window.speechSynthesis.cancel();
     setError('');
     setState('playing');
@@ -75,6 +79,45 @@ export function usePageReader() {
     speakNext(0);
   }
 
+  useEffect(() => {
+    if (!enabled) return;
+    document.documentElement.classList.add('reader-enabled');
+    const eligible = (node: Element) => node.matches(textSelector) &&
+      !node.closest('[aria-hidden="true"], [hidden], form, dialog, a, button') &&
+      !!node.getClientRects().length;
+    const focusable = Array.from(document.querySelectorAll<HTMLElement>(textSelector))
+      .filter(eligible).map(node => ({ node, tabIndex: node.getAttribute('tabindex') }));
+    focusable.forEach(({ node }) => { if (!node.hasAttribute('tabindex')) node.tabIndex = 0; });
+    const readTarget = (target: EventTarget | null) => {
+      if (!(target instanceof Element) || target.closest('a, button, input, select, textarea')) return;
+      const node = target.closest<HTMLElement>(textSelector);
+      if (node && eligible(node)) {
+        const text = node.innerText.replace(/\s+/g, ' ').trim();
+        if (text) start(text);
+      }
+    };
+    const click = (event: MouseEvent) => {
+      if (!window.getSelection()?.toString()) readTarget(event.target);
+    };
+    const keydown = (event: KeyboardEvent) => {
+      if ((event.key === 'Enter' || event.key === ' ') && event.target instanceof Element && eligible(event.target)) {
+        event.preventDefault();
+        readTarget(event.target);
+      }
+    };
+    document.addEventListener('click', click);
+    document.addEventListener('keydown', keydown);
+    return () => {
+      document.documentElement.classList.remove('reader-enabled');
+      document.removeEventListener('click', click);
+      document.removeEventListener('keydown', keydown);
+      focusable.forEach(({ node, tabIndex }) => {
+        if (tabIndex === null) node.removeAttribute('tabindex');
+        else node.setAttribute('tabindex', tabIndex);
+      });
+    };
+  }, [enabled]);
+
   function togglePause() {
     if (!supported) return;
     if (state === 'playing') {
@@ -91,5 +134,5 @@ export function usePageReader() {
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
   }, []);
 
-  return { state, error, supported, start, stop, togglePause };
+  return { state, enabled, error, supported, start, stop, togglePause };
 }

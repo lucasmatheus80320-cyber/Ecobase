@@ -172,18 +172,19 @@ export function LibrasAccess() {
       <button className="libras-launch" type="button" onClick={() => dialog.current?.showModal()} aria-haspopup="dialog">
         <Accessibility size={21} aria-hidden="true" /> <span>Acessibilidade</span>
       </button>
-      {(visualAccess || silentAccess || interpreterOpen || reader.state !== 'idle' || reader.error) && <div className="access-active" aria-label="Recursos ativos">
+      {(visualAccess || silentAccess || interpreterOpen || reader.enabled || reader.error) && <div className="access-active" aria-label="Recursos ativos">
         {visualAccess && <button type="button" onClick={() => setVisualAccess(false)} aria-label="Fechar modo visual">Visual <X size={17} /></button>}
         {silentAccess && <>
           <a href="#orcamento">Contato por texto</a>
           <button type="button" onClick={() => setSilentAccess(false)} aria-label="Fechar modo silencioso">Silencioso <X size={17} /></button>
         </>}
         {interpreterOpen && <button type="button" onClick={closeInterpreter} aria-label="Fechar Libras">Libras <X size={17} /></button>}
-        {reader.state !== 'idle' && <>
-          <button type="button" onClick={reader.togglePause} aria-label={reader.state === 'playing' ? 'Pausar leitura' : 'Continuar leitura'}>
+        {reader.enabled && <>
+          <button type="button" onClick={reader.togglePause} aria-label={reader.state === 'playing' ? 'Pausar leitura' : 'Iniciar ou continuar leitura'}>
             {reader.state === 'playing' ? <Pause size={17} /> : <Play size={17} />}
-            {reader.state === 'playing' ? 'Pausar' : 'Continuar'}
+            {reader.state === 'playing' ? 'Pausar' : reader.state === 'paused' ? 'Continuar' : 'Ouvir página'}
           </button>
+          <span className="reader-hint">Toque em um texto para ouvir</span>
           <button type="button" onClick={reader.stop} aria-label="Fechar leitura">Leitura <X size={17} /></button>
         </>}
         {reader.error && <div className="reader-error" role="alert">{reader.error} <button type="button" onClick={reader.stop} aria-label="Fechar aviso de leitura"><X size={17} /></button></div>}

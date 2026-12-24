@@ -125,6 +125,19 @@
   background: #12243a;
   color: #fff;
 }
+.reader-hint {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: #12243a;
+  color: #fff;
+  font-size: .8rem;
+}
+.reader-enabled main :is(h1, h2, h3, p, li, figcaption):focus-visible {
+  outline: 3px solid #60a5fa;
+  outline-offset: 4px;
+}
 .access-icon {
   display: grid;
   place-items: center;

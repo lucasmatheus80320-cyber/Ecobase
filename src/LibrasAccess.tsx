@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { Accessibility, Eye, Hand, VolumeX, X } from 'lucide-react';
+import { Accessibility, Eye, Hand, Pause, Play, Volume2, VolumeX, X } from 'lucide-react';
+import { usePageReader } from './usePageReader';
 import './libras.css';
 
 type LibrasWindow = Window & { VLibrasWidget?: { initBtn?: HTMLElement; access?: HTMLElement } };
@@ -59,6 +60,7 @@ export function LibrasAccess() {
   const [interpreterOpen, setInterpreterOpen] = useState(false);
   const [visualAccess, setVisualAccess] = useState(false);
   const [silentAccess, setSilentAccess] = useState(false);
+  const reader = usePageReader();
   useEffect(() => {
     document.documentElement.classList.toggle('visual-access', visualAccess);
     return () => document.documentElement.classList.remove('visual-access');
@@ -170,13 +172,21 @@ export function LibrasAccess() {
       <button className="libras-launch" type="button" onClick={() => dialog.current?.showModal()} aria-haspopup="dialog">
         <Accessibility size={21} aria-hidden="true" /> <span>Acessibilidade</span>
       </button>
-      {(visualAccess || silentAccess || interpreterOpen) && <div className="access-active" aria-label="Recursos ativos">
+      {(visualAccess || silentAccess || interpreterOpen || reader.state !== 'idle' || reader.error) && <div className="access-active" aria-label="Recursos ativos">
         {visualAccess && <button type="button" onClick={() => setVisualAccess(false)} aria-label="Fechar modo visual">Visual <X size={17} /></button>}
         {silentAccess && <>
           <a href="#orcamento">Contato por texto</a>
           <button type="button" onClick={() => setSilentAccess(false)} aria-label="Fechar modo silencioso">Silencioso <X size={17} /></button>
         </>}
         {interpreterOpen && <button type="button" onClick={closeInterpreter} aria-label="Fechar Libras">Libras <X size={17} /></button>}
+        {reader.state !== 'idle' && <>
+          <button type="button" onClick={reader.togglePause} aria-label={reader.state === 'playing' ? 'Pausar leitura' : 'Continuar leitura'}>
+            {reader.state === 'playing' ? <Pause size={17} /> : <Play size={17} />}
+            {reader.state === 'playing' ? 'Pausar' : 'Continuar'}
+          </button>
+          <button type="button" onClick={reader.stop} aria-label="Fechar leitura">Leitura <X size={17} /></button>
+        </>}
+        {reader.error && <div className="reader-error" role="alert">{reader.error} <button type="button" onClick={reader.stop} aria-label="Fechar aviso de leitura"><X size={17} /></button></div>}
       </div>}
       <dialog ref={dialog} className="libras-dialog" aria-labelledby="libras-title" onClick={event => {
         if (event.target === event.currentTarget) dialog.current?.close();
@@ -193,6 +203,9 @@ export function LibrasAccess() {
           <button className="access-icon" type="button" aria-label="Modo silencioso" title="Modo silencioso" aria-pressed={silentAccess} onClick={() => { setSilentAccess(!silentAccess); dialog.current?.close(); }}>
             <VolumeX size={28} aria-hidden="true" />
           </button>
+          <button className="access-icon" type="button" aria-label="Ouvir página" title="Ouvir página" disabled={!reader.supported} onClick={() => { dialog.current?.close(); reader.start(); }}>
+            <Volume2 size={28} aria-hidden="true" />
+          </button>
           <button className="access-icon" type="button" aria-label="Libras" title="Libras" aria-pressed={interpreterOpen} disabled={loading} onClick={() => {
             if (interpreterOpen) {
               closeInterpreter();
@@ -202,6 +215,8 @@ export function LibrasAccess() {
             <Hand size={28} aria-hidden="true" />
           </button>
           </div>
+          {!reader.supported && <p>Leitura em voz alta indisponível neste navegador.</p>}
+          {reader.error && <p role="alert">{reader.error}</p>}
           {error && <p role="alert">Não foi possível carregar o intérprete. Tente novamente ou acesse o <a href="https://www.vlibras.gov.br/" target="_blank" rel="noreferrer">site do VLibras</a>.</p>}
         </div>
       </dialog>

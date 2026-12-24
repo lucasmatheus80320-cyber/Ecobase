@@ -140,3 +140,38 @@
   font-size: 25px;
   line-height: 1;
 }
+/* Neutraliza as regras antigas mais específicas do símbolo */
+.header .nav .logo .logo-mark,
+footer .footer-top .logo .logo-mark {
+  display: inline-flex !important;
+  place-items: initial !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  min-width: 0 !important;
+  height: auto !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+  background: transparent !important;
+  color: #F8FAFC !important;
+  font: 800 29px/1 Manrope, system-ui, sans-serif !important;
+  letter-spacing: -0.13em !important;
+  animation: none !important;
+}
+.header .nav .logo .logo-mark::before,
+.header .nav .logo .logo-mark::after,
+footer .footer-top .logo .logo-mark::before,
+footer .footer-top .logo .logo-mark::after { content: none !important; display: none !important; }
+.whatsapp .floating-eb {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 48px !important;
+  height: 48px !important;
+  border: 1px solid #93C5FD !important;
+  border-radius: 50% !important;
+  background: #090B1A !important;
+  font: 800 25px/1 Manrope, system-ui, sans-serif !important;
+  letter-spacing: -0.13em !important;
+}

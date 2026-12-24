@@ -91,6 +91,30 @@
 }
 .libras-content a.libras-open { color: #fff; text-decoration: none; }
 .access-options { display: flex; gap: 12px; margin-top: 18px; }
+.access-active {
+  position: fixed;
+  left: max(16px, env(safe-area-inset-left));
+  bottom: calc(max(18px, env(safe-area-inset-bottom)) + 58px);
+  z-index: 10001;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: calc(100vw - 32px);
+}
+.access-active button, .access-active a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid #a9caff;
+  border-radius: 22px;
+  color: #fff;
+  background: #174c9d;
+  font: inherit;
+  cursor: pointer;
+}
+.access-active :focus-visible { outline: 3px solid #a9caff; outline-offset: 2px; }
 .access-icon {
   display: grid;
   place-items: center;

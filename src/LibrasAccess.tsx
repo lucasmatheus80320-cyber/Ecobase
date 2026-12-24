@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Accessibility, Eye, Hand, X } from 'lucide-react';
+import { Accessibility, Eye, Hand, VolumeX, X } from 'lucide-react';
 import './libras.css';
 
 type LibrasWindow = Window & { VLibrasWidget?: { initBtn?: HTMLElement; access?: HTMLElement } };
@@ -58,10 +58,44 @@ export function LibrasAccess() {
   const [error, setError] = useState(false);
   const [interpreterOpen, setInterpreterOpen] = useState(false);
   const [visualAccess, setVisualAccess] = useState(false);
+  const [silentAccess, setSilentAccess] = useState(false);
   useEffect(() => {
     document.documentElement.classList.toggle('visual-access', visualAccess);
     return () => document.documentElement.classList.remove('visual-access');
   }, [visualAccess]);
+  useEffect(() => {
+    if (!silentAccess) return;
+    const previous = new Map<HTMLMediaElement, { muted: boolean; tracks: TextTrackMode[] }>();
+    const silence = (media: HTMLMediaElement) => {
+      if (!previous.has(media)) previous.set(media, {
+        muted: media.muted,
+        tracks: Array.from(media.textTracks, track => track.mode)
+      });
+      media.muted = true;
+      Array.from(media.textTracks).forEach(track => {
+        if (track.kind === 'captions' || track.kind === 'subtitles') track.mode = 'showing';
+      });
+    };
+    document.querySelectorAll<HTMLMediaElement>('audio, video').forEach(silence);
+    const onPlay = (event: Event) => {
+      if (event.target instanceof HTMLMediaElement) silence(event.target);
+    };
+    document.addEventListener('play', onPlay, true);
+    const observer = new MutationObserver(() => {
+      document.querySelectorAll<HTMLMediaElement>('audio, video').forEach(silence);
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+    return () => {
+      observer.disconnect();
+      document.removeEventListener('play', onPlay, true);
+      previous.forEach((state, media) => {
+        media.muted = state.muted;
+        Array.from(media.textTracks).forEach((track, index) => {
+          if (state.tracks[index]) track.mode = state.tracks[index];
+        });
+      });
+    };
+  }, [silentAccess]);
   function closeInterpreter() {
     const root = document.getElementById('vlibras-app-root');
     if (root) root.style.display = 'none';
@@ -136,6 +170,14 @@ export function LibrasAccess() {
       <button className="libras-launch" type="button" onClick={() => dialog.current?.showModal()} aria-haspopup="dialog">
         <Accessibility size={21} aria-hidden="true" /> <span>Acessibilidade</span>
       </button>
+      {(visualAccess || silentAccess || interpreterOpen) && <div className="access-active" aria-label="Recursos ativos">
+        {visualAccess && <button type="button" onClick={() => setVisualAccess(false)} aria-label="Fechar modo visual">Visual <X size={17} /></button>}
+        {silentAccess && <>
+          <a href="#orcamento">Contato por texto</a>
+          <button type="button" onClick={() => setSilentAccess(false)} aria-label="Fechar modo silencioso">Silencioso <X size={17} /></button>
+        </>}
+        {interpreterOpen && <button type="button" onClick={closeInterpreter} aria-label="Fechar Libras">Libras <X size={17} /></button>}
+      </div>}
       <dialog ref={dialog} className="libras-dialog" aria-labelledby="libras-title" onClick={event => {
         if (event.target === event.currentTarget) dialog.current?.close();
       }}>
@@ -145,8 +187,11 @@ export function LibrasAccess() {
           <h2 id="libras-title">Acessibilidade</h2>
           <p>Escolha os recursos de acessibilidade do site.</p>
           <div className="access-options">
-          <button className="access-icon" type="button" aria-label="Modo visual" title="Modo visual" aria-pressed={visualAccess} onClick={() => setVisualAccess(!visualAccess)}>
+          <button className="access-icon" type="button" aria-label="Modo visual" title="Modo visual" aria-pressed={visualAccess} onClick={() => { setVisualAccess(!visualAccess); dialog.current?.close(); }}>
             <Eye size={28} aria-hidden="true" />
+          </button>
+          <button className="access-icon" type="button" aria-label="Modo silencioso" title="Modo silencioso" aria-pressed={silentAccess} onClick={() => { setSilentAccess(!silentAccess); dialog.current?.close(); }}>
+            <VolumeX size={28} aria-hidden="true" />
           </button>
           <button className="access-icon" type="button" aria-label="Libras" title="Libras" aria-pressed={interpreterOpen} disabled={loading} onClick={() => {
             if (interpreterOpen) {

@@ -170,10 +170,10 @@ export function LibrasAccess() {
   return (
     <>
       <button className="libras-launch" type="button" onClick={() => dialog.current?.showModal()} aria-haspopup="dialog" aria-label="Acessibilidade" title="Acessibilidade">
-        <svg width="26" height="26" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 48 48" fill="none" stroke="#111827" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M7 15a20 20 0 0 1 34 0M4 23a20 20 0 0 0 6 15M38 38a20 20 0 0 0 6-15M17 44a20 20 0 0 0 14 0" />
           <path d="M6 20q18 10 36 0M24 26l-10 14M24 26l10 14" />
-          <g fill="currentColor">
+          <g fill="#3b82f6">
             <circle cx="24" cy="13" r="5" />
             <circle cx="5" cy="19" r="2.8" />
             <circle cx="43" cy="19" r="2.8" />

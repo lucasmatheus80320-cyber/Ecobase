@@ -90,3 +90,12 @@
 
 /* Ajuste do lettering no cartão da seção sobre */
 .about-mark{display:flex!important;align-items:center!important;justify-content:center!important;gap:0!important;white-space:nowrap!important}.about-mark>.eB-mark{flex:0 0 auto!important;font-size:clamp(96px,12vw,132px)!important;letter-spacing:-.08em!important;line-height:1!important}.about-mark>div{flex:0 0 auto!important;margin-left:8px!important;font-size:clamp(34px,4.3vw,48px)!important;letter-spacing:-.055em!important;line-height:1!important;transform:translateY(5px)}
+
+
+/* linha animada no cartão da marca */
+.about-mark{position:relative!important;isolation:isolate;overflow:hidden}
+.about-mark::after{content:"";position:absolute;inset:7px;z-index:2;border-radius:inherit;padding:2px;pointer-events:none;background:conic-gradient(from 0deg,transparent 0deg 322deg,#93C5FD 334deg,#3B82F6 346deg,transparent 358deg 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:about-edge-travel 7s linear infinite,about-edge-color 7s steps(4,end) infinite}
+@keyframes about-edge-travel{to{transform:rotate(360deg)}}
+@keyframes about-edge-color{0%,24%{filter:hue-rotate(0deg)}25%,49%{filter:hue-rotate(28deg)}50%,74%{filter:hue-rotate(52deg)}75%,100%{filter:hue-rotate(82deg)}}
+@media(prefers-reduced-motion:reduce){.about-mark::after{animation:none;background:linear-gradient(90deg,#93C5FD,#3B82F6);opacity:.65}}
+.about .eyebrow{color:#3B82F6!important}

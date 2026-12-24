@@ -59,6 +59,7 @@ export function LibrasAccess() {
   const [interpreterOpen, setInterpreterOpen] = useState(false);
   function closeInterpreter() {
     const root = document.getElementById('vlibras-app-root');
+    if (root) root.style.display = 'none';
     const nativeClose = root?.shadowRoot?.querySelector<HTMLButtonElement>('button[aria-label="Fechar"]');
     if (nativeClose && !nativeClose.closest('[inert]')) nativeClose.click();
     if (root) root.dataset.active = 'false';
@@ -74,20 +75,32 @@ export function LibrasAccess() {
       if (!root?.shadowRoot) return;
       waiting.disconnect();
       const currentRoot = root;
+      const closeImmediately = (event: Event) => {
+        const target = event.target;
+        if (target instanceof Element && target.closest('button[aria-label="Fechar"]')) {
+          currentRoot.style.display = 'none';
+          currentRoot.dataset.active = 'false';
+          setInterpreterOpen(false);
+        }
+      };
+      root.shadowRoot.addEventListener('click', closeImmediately, true);
       observer = new MutationObserver(() => {
         const app = currentRoot.shadowRoot?.querySelector('#vlibras-app');
         if (app?.hasAttribute('inert') || currentRoot.dataset.active === 'false') {
+          currentRoot.style.display = 'none';
           if (currentRoot.dataset.active !== 'false') currentRoot.dataset.active = 'false';
           setInterpreterOpen(false);
         }
       });
       observer.observe(root.shadowRoot, { subtree: true, attributes: true, attributeFilter: ['inert'] });
       observer.observe(root, { attributes: true, attributeFilter: ['data-active'] });
+      detach = () => currentRoot.shadowRoot?.removeEventListener('click', closeImmediately, true);
     };
+    let detach: (() => void) | undefined;
     const waiting = new MutationObserver(attach);
     waiting.observe(document.body, { childList: true });
     attach();
-    return () => { waiting.disconnect(); observer?.disconnect(); };
+    return () => { waiting.disconnect(); observer?.disconnect(); detach?.(); };
   }, [interpreterOpen]);
 
   async function openInterpreter() {
@@ -98,7 +111,10 @@ export function LibrasAccess() {
       if (!dialog.current?.open) return;
       dialog.current?.close();
       const root = document.getElementById('vlibras-app-root');
-      if (root) root.dataset.active = 'true';
+      if (root) {
+        root.style.display = '';
+        root.dataset.active = 'true';
+      }
       else button.click();
       const access = (window as LibrasWindow).VLibrasWidget?.access;
       if (access) access.style.display = 'none';

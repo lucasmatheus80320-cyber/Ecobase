@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Hand, X } from 'lucide-react';
+import { Accessibility, Eye, Hand, X } from 'lucide-react';
 import './libras.css';
 
 type LibrasWindow = Window & { VLibrasWidget?: { initBtn?: HTMLElement; access?: HTMLElement } };
@@ -57,6 +57,11 @@ export function LibrasAccess() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
   const [interpreterOpen, setInterpreterOpen] = useState(false);
+  const [visualAccess, setVisualAccess] = useState(false);
+  useEffect(() => {
+    document.documentElement.classList.toggle('visual-access', visualAccess);
+    return () => document.documentElement.classList.remove('visual-access');
+  }, [visualAccess]);
   function closeInterpreter() {
     const root = document.getElementById('vlibras-app-root');
     if (root) root.style.display = 'none';
@@ -129,7 +134,7 @@ export function LibrasAccess() {
   return (
     <>
       <button className="libras-launch" type="button" onClick={() => dialog.current?.showModal()} aria-haspopup="dialog">
-        <Hand size={21} aria-hidden="true" /> <span>Modo surdo</span>
+        <Accessibility size={21} aria-hidden="true" /> <span>Acessibilidade</span>
       </button>
       <dialog ref={dialog} className="libras-dialog" aria-labelledby="libras-title" onClick={event => {
         if (event.target === event.currentTarget) dialog.current?.close();
@@ -137,17 +142,21 @@ export function LibrasAccess() {
         <div className="libras-content">
           <button className="libras-close" type="button" aria-label="Fechar janela de Libras" onClick={() => dialog.current?.close()}><X size={22} /></button>
           <GuideCharacter />
-          <h2 id="libras-title">Modo surdo</h2>
-          <p>Ative a tradução dos textos do site em Libras. Com o modo ativo, selecione um texto para traduzi-lo.</p>
-          <p role="status">Modo {interpreterOpen ? 'ativado' : 'desativado'}</p>
-          <button className="libras-open" type="button" disabled={loading} onClick={() => {
+          <h2 id="libras-title">Acessibilidade</h2>
+          <p>Escolha os recursos de acessibilidade do site.</p>
+          <div className="access-options">
+          <button className="access-icon" type="button" aria-label="Modo visual" title="Modo visual" aria-pressed={visualAccess} onClick={() => setVisualAccess(!visualAccess)}>
+            <Eye size={28} aria-hidden="true" />
+          </button>
+          <button className="access-icon" type="button" aria-label="Libras" title="Libras" aria-pressed={interpreterOpen} disabled={loading} onClick={() => {
             if (interpreterOpen) {
               closeInterpreter();
               dialog.current?.close();
             } else void openInterpreter();
           }}>
-            {loading ? 'Carregando intérprete…' : interpreterOpen ? 'Desativar modo surdo' : 'Ativar modo surdo'}
+            <Hand size={28} aria-hidden="true" />
           </button>
+          </div>
           {error && <p role="alert">Não foi possível carregar o intérprete. Tente novamente ou acesse o <a href="https://www.vlibras.gov.br/" target="_blank" rel="noreferrer">site do VLibras</a>.</p>}
         </div>
       </dialog>

@@ -75,6 +75,10 @@
 }
 .libras-stop:focus-visible { outline: 3px solid #a9caff; outline-offset: 3px; }
 .libras-open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
   width: 100%;
   min-height: 48px;
   margin-top: 6px;
@@ -85,6 +89,26 @@
   background: #235cc4;
   font-weight: 650;
 }
+.libras-content a.libras-open { color: #fff; text-decoration: none; }
+.access-options { display: flex; gap: 12px; margin-top: 18px; }
+.access-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 1px solid #7897bd;
+  border-radius: 14px;
+  color: #fff;
+  background: #174c9d;
+  cursor: pointer;
+}
+.access-icon[aria-pressed="true"] { background: #2563eb; outline: 2px solid #bfdbfe; }
+.access-icon:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.access-icon:disabled { opacity: .65; cursor: wait; }
+.visual-access body { letter-spacing: .025em; }
+.visual-access :focus-visible { outline: 3px solid #fff !important; outline-offset: 4px !important; }
+.visual-access p { color: inherit; }
+.visual-access a { text-decoration: underline; text-underline-offset: .2em; }
 .libras-open:disabled { opacity: .7; cursor: wait; }
 .libras-launch:focus-visible,
 .libras-open:focus-visible,

@@ -175,3 +175,16 @@ footer .footer-top .logo .logo-mark::after { content: none !important; display: 
   font: 800 25px/1 Manrope, system-ui, sans-serif !important;
   letter-spacing: -0.13em !important;
 }
+/* Indicador online redondo no mockup */
+.float-tag span {
+  display: inline-block !important;
+  width: 7px !important;
+  height: 7px !important;
+  margin-right: 4px;
+  border-radius: 50% !important;
+  background: #3B82F6 !important;
+  color: transparent !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  vertical-align: middle;
+}

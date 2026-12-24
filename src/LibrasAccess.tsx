@@ -1,8 +1,8 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Hand, X } from 'lucide-react';
 import './libras.css';
 
-type LibrasWindow = Window & { VLibrasWidget?: { initBtn?: HTMLElement } };
+type LibrasWindow = Window & { VLibrasWidget?: { initBtn?: HTMLElement; access?: HTMLElement } };
 let widgetPromise: Promise<HTMLElement> | undefined;
 
 function loadInterpreter(): Promise<HTMLElement> {
@@ -57,22 +57,51 @@ export function LibrasAccess() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
   const [interpreterOpen, setInterpreterOpen] = useState(false);
-  const interpreterButton = useRef<HTMLElement | null>(null);
-
   function closeInterpreter() {
-    interpreterButton.current?.click();
+    const root = document.getElementById('vlibras-app-root');
+    const nativeClose = root?.shadowRoot?.querySelector<HTMLButtonElement>('button[aria-label="Fechar"]');
+    if (nativeClose && !nativeClose.closest('[inert]')) nativeClose.click();
+    if (root) root.dataset.active = 'false';
     setInterpreterOpen(false);
   }
+
+  useEffect(() => {
+    if (!interpreterOpen) return;
+    let root: HTMLElement | null = null;
+    let observer: MutationObserver | undefined;
+    const attach = () => {
+      root = document.getElementById('vlibras-app-root');
+      if (!root?.shadowRoot) return;
+      waiting.disconnect();
+      const currentRoot = root;
+      observer = new MutationObserver(() => {
+        const app = currentRoot.shadowRoot?.querySelector('#vlibras-app');
+        if (app?.hasAttribute('inert') || currentRoot.dataset.active === 'false') {
+          if (currentRoot.dataset.active !== 'false') currentRoot.dataset.active = 'false';
+          setInterpreterOpen(false);
+        }
+      });
+      observer.observe(root.shadowRoot, { subtree: true, attributes: true, attributeFilter: ['inert'] });
+      observer.observe(root, { attributes: true, attributeFilter: ['data-active'] });
+    };
+    const waiting = new MutationObserver(attach);
+    waiting.observe(document.body, { childList: true });
+    attach();
+    return () => { waiting.disconnect(); observer?.disconnect(); };
+  }, [interpreterOpen]);
 
   async function openInterpreter() {
     setLoading(true);
     setError(false);
     try {
       const button = await loadInterpreter();
+      if (!dialog.current?.open) return;
       dialog.current?.close();
-      interpreterButton.current = button;
-      if (!interpreterOpen) button.click();
-      button.style.display = 'none';
+      const root = document.getElementById('vlibras-app-root');
+      if (root) root.dataset.active = 'true';
+      else button.click();
+      const access = (window as LibrasWindow).VLibrasWidget?.access;
+      if (access) access.style.display = 'none';
       setInterpreterOpen(true);
     } catch {
       setError(true);

@@ -34,5 +34,5 @@ jobs:
       - name: Publicar no Cloudflare Pages
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: b45ae6d96ddde6e33da07ad7fedb11b9
+          CLOUDFLARE_ACCOUNT_ID: 850bbccbc88143427a2d0be799f53c79
         run: npx --yes wrangler@4.177.0 pages deploy dist --project-name ecobase --branch main

@@ -12,15 +12,16 @@
   z-index: 40;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-height: 48px;
-  padding: 0 16px;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 11px;
   border: 1px solid #78aaff;
   border-radius: 24px;
   color: #fff;
   background: #174c9d;
   box-shadow: 0 4px 18px #08152640;
   font-weight: 650;
+  font-size: .875rem;
 }
 
 .libras-dialog {
